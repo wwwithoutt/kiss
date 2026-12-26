@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Поцелуемся?</title>
-<meta name="claude:search" content="Открытка для телефона на тёмном фоне: пиксельный букет переливается, разлетается на частицы и собирается. После слова «Улыбнись» появляется вопрос «Поцелуемся?» с кнопками «Да» и «Нет»: «Нет» убегает от пальца, а «Да» превращает букет в сердце. Pixel particle greeting card with a runaway No button.">
+<meta name="claude:search" content="Открытка для телефона на тёмном фоне: пиксельный букет переливается, разлетается на частицы и собирается. Под ним появляется вопрос «Поцелуемся?» с кнопками «Да» и «Нет»: «Нет» убегает от пальца, а «Да» превращает букет в сердце. Pixel particle greeting card with a runaway No button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -16,26 +16,20 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;c
 #panel{position:fixed;left:0;right:0;bottom:max(14px,2.5vh);height:176px;pointer-events:none}
 #panel>*{position:absolute;inset:0;transition:opacity .6s,visibility .6s}
 #panel>.off{opacity:0;visibility:hidden}
-h1{margin:0;padding:.2em .3em;text-align:center;font:400 clamp(72px,22vw,112px)/1.15 "Great Vibes","Marck Script",cursive;
-color:#ffd9e4;background:linear-gradient(100deg,#ff9dbb,#ffe3b0 25%,#fff 40%,#a9dcff 60%,#ff9dbb) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
 #ask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:"Press Start 2P",ui-monospace,monospace}
-#ask p{margin:0;font-size:min(8.1vw,44px);line-height:1.2;color:#fff;text-shadow:0 .125em #c4265e;white-space:nowrap}
+#ask h1{margin:0;font-weight:400;font-size:min(8.1vw,44px);line-height:1.2;color:#fff;text-shadow:0 .125em #c4265e;white-space:nowrap}
 #row{display:flex;gap:28px}
 button{pointer-events:auto;touch-action:none;width:128px;height:58px;padding:4px 0 0;border:0;border-radius:0;font:inherit;font-size:20px;color:#fff;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #yes{touch-action:manipulation;background:#e0305f;box-shadow:inset 0 4px #ff86a5,0 -4px #e0305f,0 4px #8d1140,-4px 0 #e0305f,4px 0 #e0305f}
 #yes:active{translate:0 3px}
 #no{position:relative;z-index:2;background:#33283f;box-shadow:inset 0 4px #5b4a6d,0 -4px #33283f,0 4px #1b1424,-4px 0 #33283f,4px 0 #33283f;transition:transform .16s cubic-bezier(.2,.9,.3,1.2)}
 button:focus-visible{outline:3px solid #fff;outline-offset:7px}
-.done #row{display:none}
-@keyframes shine{to{background-position:-200% 0}}
-@media(prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="scene" role="img" aria-label="Букет из светящихся пикселей: розы, тюльпаны, ромашки"></canvas>
 <div id="panel">
-<h1 id="word">Улыбнись</h1>
-<div id="ask" class="off"><p id="q" aria-live="polite">Поцелуемся?</p><div id="row"><button id="yes" type="button">Да</button><button id="no" type="button">Нет</button></div></div>
+<div id="ask" class="off"><h1 id="q">Поцелуемся?</h1><div id="row"><button id="yes" type="button">Да</button><button id="no" type="button">Нет</button></div></div>
 </div>
 <script>
 {
@@ -43,7 +37,7 @@ const cv=document.getElementById('scene'),g=cv.getContext('2d'),$=i=>document.ge
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
 // Timing of the show, in seconds
-const FIRST=6.5,HOLD=10,SCATTER=2.4;
+const FIRST=2.6,HOLD=10,SCATTER=2.4;
 // light, base, shade, outline, centre light, centre dark
 const KINDS={
  rose:{c:['#ff8093','#ee2a48','#a90f35','#4d0820']},
@@ -134,7 +128,7 @@ function resize(){
  small=document.createElement('canvas');small.width=Math.ceil(W/9/Q);small.height=Math.ceil(H/9/Q);sg=small.getContext('2d');
  const top=H*.025,room=panel.getBoundingClientRect().top*Q-top;
  C=Math.max(1,Math.floor(Math.min(W*.97/BW,room/BH)));
- ox=Math.round((W-BW*C)/2);oy=Math.round(top+(room-BH*C)/2);
+ ox=Math.round((W-BW*C)/2);oy=Math.round(loved?H/2-77*C:top+(room-BH*C)/2);
  for(let i=0;i<N;i++){
   HX[i]=ox+cells[i][0]*C;HY[i]=oy+cells[i][1]*C;
   if(first){X[i]=rnd(0,W);Y[i]=rnd(0,H);PH[i]=rnd(0,TAU);SZ[i]=Math.random();LAG[i]=rnd(.3,1.6)}
@@ -160,7 +154,8 @@ function dot(x,y,s,c){
 function step(dt){
  since+=dt;
  if(mode==='fly'&&since>SCATTER){mode='form';since=0}
- else if(mode==='form'&&since>(asked?HOLD:FIRST)){burst(ox+BW*C/2,oy+BH*C*.42);return}
+ else if(mode==='form'&&since>HOLD){burst(ox+BW*C/2,oy+BH*C*.42);return}
+ if(!asked&&time>FIRST)ask();
  const drag=Math.exp(-1.9*dt),damp=Math.exp(-6.2*dt);
  for(let i=0;i<N;i++){
   if(mode==='form'&&since>LAG[i]){
@@ -201,11 +196,11 @@ function loop(now){
  if(!still.matches){time+=dt;step(dt);draw()}
  requestAnimationFrame(loop);
 }
-function ask(){asked=true;$('word').classList.add('off');$('ask').classList.remove('off')}
+function ask(){asked=true;$('ask').classList.remove('off')}
 function answer(){
  if(loved)return;
- loved=true;$('ask').classList.add('done');$('q').textContent='Ура! Целую';
- burst(W/2,oy+BH*C*.45);cells=heart();
+ loved=true;$('ask').classList.add('off');cv.setAttribute('aria-label','Сердце из светящихся пикселей');
+ burst(W/2,oy+BH*C*.45);cells=heart();oy=Math.round(H/2-77*C);
  for(let i=0;i<N;i++){HX[i]=ox+cells[i][0]*C;HY[i]=oy+cells[i][1]*C;if(still.matches){X[i]=HX[i];Y[i]=HY[i]}}
  if(still.matches)draw();
 }
